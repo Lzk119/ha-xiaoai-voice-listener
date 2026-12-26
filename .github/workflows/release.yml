@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "custom_components/xiaoai_listener/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: version
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('custom_components/xiaoai_listener/manifest.json'))['version'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Create release if tag missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.version.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            cd custom_components && zip -r ../xiaoai_listener.zip xiaoai_listener -x '*__pycache__*' && cd ..
+            gh release create "$TAG" xiaoai_listener.zip --title "$TAG" --generate-notes
+          fi
