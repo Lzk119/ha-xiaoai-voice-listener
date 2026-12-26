@@ -1,0 +1,7 @@
+DOMAIN = "xiaoai_listener"
+CONF_USERNAME = "username"
+CONF_PASSWORD = "password"
+CONF_POLL_INTERVAL = "poll_interval"
+EVENT_CONVERSATION = "xiaoai_listener_conversation"
+CONF_PANEL_UUIDS = "panel_uuids"
+CONF_WAKE_SECONDS = "wake_seconds"

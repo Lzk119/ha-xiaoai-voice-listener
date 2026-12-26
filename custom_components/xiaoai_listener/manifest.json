@@ -1,0 +1,11 @@
+{
+  "domain": "xiaoai_listener",
+  "name": "小爱语音监听",
+  "codeowners": [
+    "@Lzk119"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Lzk119/ha-xiaoai-voice-listener",
+  "iot_class": "cloud_polling",
+  "version": "1.0.2"
+}

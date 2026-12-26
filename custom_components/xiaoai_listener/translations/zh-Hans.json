@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "小爱语音监听",
+        "description": "登录小米账号，自动发现所有小爱音箱/中控面板等语音设备，每台生成一个对话传感器。",
+        "data": {
+          "username": "小米账号（手机号/邮箱）",
+          "password": "密码"
+        }
+      },
+      "verify": {
+        "title": "小米账号安全验证",
+        "description": "小米要求验证（{sid}），验证码已通过{channel}发送，请输入收到的验证码。验证通过后 token 会保存，之后重启不用再验。",
+        "data": {
+          "code": "验证码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新验证小米账号",
+        "description": "小米 token 需要重新验证，点击提交后会发送验证码。"
+      }
+    },
+    "error": {
+      "invalid_auth": "登录失败：{detail}",
+      "cannot_connect": "连接失败：{detail}",
+      "no_devices": "账号下没有小爱语音设备",
+      "need_verify": "验证流程失败：{detail}",
+      "need_captcha": "触发验证码：先在浏览器登录一次小米账号，再回来添加",
+      "invalid_code": "验证码错误或已过期：{detail}"
+    },
+    "abort": {
+      "already_configured": "该账号已配置",
+      "reauth_successful": "重新验证成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "选项",
+        "data": {
+          "poll_interval": "轮询间隔（秒）",
+          "panel_uuids": "面板 MiNA UUID（逗号分隔，自动发现不到时手动填）",
+          "wake_seconds": "唤醒状态保持（秒）"
+        }
+      }
+    }
+  }
+}

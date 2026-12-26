@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "XiaoAI Listener",
+        "description": "Log in with your Xiaomi account. All XiaoAI speakers/panels are discovered, one conversation sensor each.",
+        "data": {
+          "username": "Xiaomi account",
+          "password": "Password"
+        }
+      },
+      "verify": {
+        "title": "Xiaomi verification",
+        "description": "Xiaomi requires verification ({sid}). A code was sent via {channel}; enter it. The token is saved afterwards.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-verify Xiaomi account",
+        "description": "Xiaomi token needs re-verification; submit to receive a code."
+      }
+    },
+    "error": {
+      "invalid_auth": "Login failed: {detail}",
+      "cannot_connect": "Cannot connect: {detail}",
+      "no_devices": "No XiaoAI devices found",
+      "need_verify": "Verification failed: {detail}",
+      "need_captcha": "Captcha required",
+      "invalid_code": "Invalid code: {detail}"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reauth_successful": "Re-authentication successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "poll_interval": "Poll interval (s)",
+          "panel_uuids": "Panel MiNA UUIDs (comma separated)",
+          "wake_seconds": "Wake state duration (s)"
+        }
+      }
+    }
+  }
+}
